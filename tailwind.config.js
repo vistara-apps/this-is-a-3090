@@ -9,26 +9,26 @@ export default {
       colors: {
         bg: 'hsl(220, 15%, 98%)',
         text: 'hsl(220, 20%, 15%)',
-        textMuted: 'hsl(220, 10%, 50%)',
         error: 'hsl(0, 80%, 55%)',
         accent: 'hsl(150, 80%, 45%)',
         border: 'hsl(220, 15%, 88%)',
         primary: 'hsl(210, 100%, 50%)',
-        primaryHover: 'hsl(210, 100%, 45%)',
         success: 'hsl(150, 70%, 45%)',
         surface: 'hsl(0, 0%, 100%)',
-        surfaceAlt: 'hsl(220, 15%, 95%)',
-        arOverlay: 'hsla(210, 100%, 50%, 0.85)',
+        'ar-overlay': 'hsla(210, 100%, 50%, 0.85)',
+        'text-muted': 'hsl(220, 10%, 50%)',
+        'surface-alt': 'hsl(220, 15%, 95%)',
+        'primary-hover': 'hsl(210, 100%, 45%)',
       },
       borderRadius: {
-        'sm': '8px',
-        'md': '12px',
         'lg': '20px',
+        'md': '12px',
+        'sm': '8px',
       },
       boxShadow: {
         'card': '0 4px 16px hsla(220, 20%, 20%, 0.08)',
-        'cardHover': '0 8px 24px hsla(220, 20%, 20%, 0.12)',
-        'arElement': '0 2px 8px hsla(210, 100%, 50%, 0.4)',
+        'ar-element': '0 2px 8px hsla(210, 100%, 50%, 0.4)',
+        'card-hover': '0 8px 24px hsla(220, 20%, 20%, 0.12)',
       },
       spacing: {
         'xs': '4px',
@@ -39,14 +39,7 @@ export default {
         '2xl': '48px',
       },
       animation: {
-        'pulse-slow': 'pulse 1.5s ease-in-out infinite',
-        'fade-in': 'fadeIn 0.3s ease-out',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        }
+        'pulse-arrow': 'pulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite',
       }
     },
   },

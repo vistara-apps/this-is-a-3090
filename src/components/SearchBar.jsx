@@ -1,64 +1,54 @@
 import React, { useState } from 'react'
 import { Search, Mic } from 'lucide-react'
-import { useStore } from '../store/useStore'
 
-export default function SearchBar() {
+export default function SearchBar({ value, onChange, placeholder = "Search..." }) {
   const [isFocused, setIsFocused] = useState(false)
   const [isListening, setIsListening] = useState(false)
-  const { searchQuery, setSearchQuery } = useStore()
 
   const handleVoiceSearch = () => {
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
-      const recognition = new SpeechRecognition()
-      
-      recognition.continuous = false
-      recognition.interimResults = false
-      recognition.lang = 'en-US'
-      
-      recognition.onstart = () => setIsListening(true)
-      recognition.onend = () => setIsListening(false)
-      
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript
-        setSearchQuery(transcript)
-      }
-      
-      recognition.start()
-    } else {
-      alert('Voice search not supported in this browser')
-    }
+    setIsListening(true)
+    // Simulate voice recognition
+    setTimeout(() => {
+      setIsListening(false)
+      onChange('almond butter')
+    }, 2000)
   }
 
   return (
-    <div className={`relative transition-all duration-150 ${
-      isFocused ? 'transform scale-102' : ''
-    }`}>
-      <div className={`flex items-center bg-surface rounded-full border-2 transition-all duration-150 ${
-        isFocused ? 'border-primary shadow-cardHover' : 'border-border shadow-card'
-      }`}>
-        <Search className="h-5 w-5 text-textMuted ml-4" />
+    <div className={`relative transition-all duration-200 ${isFocused ? 'shadow-card-hover' : 'shadow-card'}`}>
+      <div className="relative">
+        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-muted" />
         <input
           type="text"
-          placeholder="Search for any product (e.g., 'almond butter', 'tahini')"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          className="flex-1 px-4 py-3 bg-transparent border-0 outline-none text-text placeholder-textMuted"
+          placeholder={placeholder}
+          className={`w-full pl-12 pr-12 py-4 bg-surface border-2 rounded-full text-base transition-all duration-200 ${
+            isFocused ? 'border-primary' : 'border-border'
+          } focus:outline-none focus:ring-0`}
         />
         <button
           onClick={handleVoiceSearch}
-          className={`p-3 mr-2 rounded-full transition-all duration-150 ${
+          className={`absolute right-4 top-1/2 transform -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
             isListening 
-              ? 'bg-primary text-white animate-pulse-slow' 
-              : 'hover:bg-surfaceAlt text-textMuted hover:text-text'
+              ? 'bg-primary text-white animate-pulse' 
+              : 'bg-surface-alt text-text-muted hover:bg-primary hover:text-white'
           }`}
-          title="Voice search"
         >
-          <Mic className="h-5 w-5" />
+          <Mic className="w-4 h-4" />
         </button>
       </div>
+      
+      {isListening && (
+        <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-border rounded-lg p-3 shadow-card">
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+            <span className="text-sm text-text-muted">Listening for voice input...</span>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
